@@ -10,8 +10,7 @@ While thinking about continuing my previous boid flocking project, I saw a very 
 Then I continued researching the slime mold simulation and found [a famous paper on slime mold pattern by Jeff Jones](https://uwe-repository.worktribe.com/output/980579) and some implications based on that paper. I haven't read the full paper yet but I think it is possible for me to implement itin my project.
 
 ## My Goals
-![Slime 1](/Image/Slime 1.png)\
-Reference example - unity project:
+![Simulation Screenshot](https://raw.githubusercontent.com/SebLague/Images/master/Slime%202.PNG)Reference example - unity project:
 https://github.com/SebLague/Slime-Simulation?tab=readme-ov-file
 
 - Understand GPU computing
