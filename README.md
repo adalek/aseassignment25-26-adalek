@@ -5,13 +5,13 @@
 
 I am always intersted in artificial life simulations and generative art. I have done before [a simple fish boid simulation in Unity](https://www.bilibili.com/video/BV1fpQcYqEyj/?share_source=copy_web&vd_source=3a85260ceaad8b2df8ec669e0e563823&t=37) after watching with the help of a bunch of tutorials and chat-GPT. But that project still have lots of unfinished problems such as collision detection, or further improvements of large scale simulations with compute shaders.
 
-While thinking about continuing my previous boid flocking project, I saw a very cool effect called the "Mimic Effect", whcih is a multi-tentacle creature motion. There are several tutorial about recreating this procedual animation in Blender or Maya with nodes and it is indeed very cool but I didn't fisnishing watching those because it suddenly reminded me of the slime mold behavior.
+While thinking about continuing my previous boid flocking project, I saw a very cool effect called the "Mimic Effect", whcih is a multi-tentacle creature motion. There are several tutorial about recreating this procedual animation in Blender or Maya with nodes and it is indeed very cool but I didn't fisnishing watching those because it suddenly reminded me of the [slime mold](https://en.wikipedia.org/wiki/Slime_mold) behavior.
 
 Then I continued researching the slime mold simulation and found [a famous paper on slime mold pattern by Jeff Jones](https://uwe-repository.worktribe.com/output/980579) and some implications based on that paper. I haven't read the full paper yet but I think it is possible for me to implement itin my project.
 
 ## My Goals
-![](https://github.com/SebLague/Slime-Simulation/blob/master/Assets/Slime%20Simulation/Slime%20Simulation.png)
-Reference code example - unity project:
+![Slime 1](/Image/Slime 1.png)\
+Reference example - unity project:
 https://github.com/SebLague/Slime-Simulation?tab=readme-ov-file
 
 - Understand GPU computing
@@ -22,7 +22,7 @@ https://github.com/SebLague/Slime-Simulation?tab=readme-ov-file
 extra: in 3d space?
 
 ## What I am going to use
-TBH, I don't really know so I asked AI:
+TBH, I don't really know so I asked AI and it gives followings:
 | Goal                          | Recommended Stack                  |
 | ----------------------------- | ---------------------------------- |
 | Algorithm research            | **Numba + Matplotlib**             |
