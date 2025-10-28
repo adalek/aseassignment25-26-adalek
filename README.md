@@ -9,9 +9,13 @@ While thinking about continuing my previous boid flocking project, I saw a very 
 
 Then I continued researching the slime mold simulation and found [a famous paper on slime mold pattern by Jeff Jones](https://uwe-repository.worktribe.com/output/980579) and some implications based on that paper. I haven't read the full paper yet but I think it is possible for me to implement itin my project.
 
-## My Goals
-![Simulation Screenshot](https://raw.githubusercontent.com/SebLague/Images/master/Slime%202.PNG)Reference example - unity project:
+
+### Reference example - unity project:
 https://github.com/SebLague/Slime-Simulation?tab=readme-ov-file
+![Simulation Screenshot](https://raw.githubusercontent.com/SebLague/Images/master/Slime%202.PNG)
+
+
+## My Goals
 
 - Understand GPU computing
 - Visualize the simulation
@@ -43,6 +47,19 @@ How to simulate slime mold behavior and create interesting patterns?
 ## Initial Design
 
 classes. algorithms, 3rd party libraries stc.
+
+## References
+https://cargocollective.com/sagejenson/physarum
+
+https://ch3.gr/info/
+
+https://youtu.be/X-iSQQgOd1A?si=ioyC6xSqsWngFrYc
+
+https://youtu.be/1JSX4VcgrIM?si=5kDr8dg9kKIdhPKI
+
+https://youtu.be/VyXxSNcgDtg?si=ttcLKV842eV3JeU8
+
+https://youtu.be/qryINYcgO1s?si=5Q9zmunL9AosS6GS
 
 <!--## Some Github Markdown things
 
