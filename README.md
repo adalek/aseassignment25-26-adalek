@@ -45,7 +45,7 @@ How to simulate slime mold behavior and create interesting patterns?
 - how to visualize?
 
 ## Initial Design
-![flow chart](Images/flowchart.jpg)
+![flow chart](./Images/flowchart.jpg)
 
 classes. algorithms, 3rd party libraries stc.
 
