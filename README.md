@@ -25,6 +25,7 @@ https://github.com/SebLague/Slime-Simulation?tab=readme-ov-file
 extra: in 3d space?
 
 ## What I am going to use
+try to start use the Image class we create to do basic simulation
 <!--TBH, I don't really know so I asked AI and it gives followings:
 | Goal                          | Recommended Stack                  |
 | ----------------------------- | ---------------------------------- |
