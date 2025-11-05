@@ -25,13 +25,13 @@ https://github.com/SebLague/Slime-Simulation?tab=readme-ov-file
 extra: in 3d space?
 
 ## What I am going to use
-TBH, I don't really know so I asked AI and it gives followings:
+<!--TBH, I don't really know so I asked AI and it gives followings:
 | Goal                          | Recommended Stack                  |
 | ----------------------------- | ---------------------------------- |
 | Algorithm research            | **Numba + Matplotlib**             |
 | Real-time art / visual effect | **Taichi (GPU backend + GUI)**     |
 | Game-like visuals             | **moderngl + GLSL Compute Shader** |
-| Quick prototyping             | **CuPy + Matplotlib**              |
+| Quick prototyping             | **CuPy + Matplotlib**              |-->
 
 
 
@@ -45,6 +45,7 @@ How to simulate slime mold behavior and create interesting patterns?
 - how to visualize?
 
 ## Initial Design
+![flow chart](Images/flowchart.png)
 
 classes. algorithms, 3rd party libraries stc.
 
