@@ -31,7 +31,7 @@ what happens when the trail deposition reach maximum 255
 - When do I need to create a new class to do things? \
 Like particles system, it is obvious that a emitter will help a lot with the initialization. I tried not to ask AI for help this time so I hesitated for a while when I write those function passing values between SIM and Agent.
 
-<br>
+
 - Image sequence visualization tools on Windows？
 
 
