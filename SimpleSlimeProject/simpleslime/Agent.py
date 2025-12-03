@@ -4,7 +4,7 @@ import numpy as np
 
 from image import Image
 
-from .Vec2 import Vec2
+from ncca.ngl import Vec2
 
 
 class Agent:

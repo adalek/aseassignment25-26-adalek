@@ -18,13 +18,13 @@ class Population:
         for _ in range(self._num):
             self._agents.append(Agent(random.randint(0, 512), random.randint(0, 512)))
 
-    def update(self, steps: int, sim: "SIM"):
+    def update(self, steps: int):
         for _ in range(steps):
             for i in range(len(self._agents)):
                 self._agents[i].sense(self._trails)
                 self._agents[i].move()
                 self._agents[i].wrap(self._width, self._height)
                 self._trails[self._agents[i].pos.x, self._agents[i].pos.y] += self._agents[i].deposition
-            #sim.update(self)
+            print(self._agents[0].pos)
 
    

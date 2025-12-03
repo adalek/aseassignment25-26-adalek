@@ -1,5 +1,5 @@
 import pytest
-from simpleslime import Vec2
+from ncca.ngl import Vec2
 
 def test_init():
     a = Vec2(1, 2)
