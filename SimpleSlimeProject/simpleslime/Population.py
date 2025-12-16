@@ -1,8 +1,6 @@
-import math
 import random
 import numpy as np
 from .Agent import Agent
-from .SIM import SIM
 
 
 class Population:
@@ -12,19 +10,29 @@ class Population:
         self._num = amount
         self._agents = []
         self._trails = np.full((width, height), 0)
+        self.positions = np.zeros((amount, 2), dtype=np.float32)
         self._init_agents()
 
     def _init_agents(self):
         for _ in range(self._num):
-            self._agents.append(Agent(random.randint(0, 512), random.randint(0, 512)))
+            self._agents.append(Agent(random.randint(0, self._width), random.randint(0, self._height)))
 
-    def update(self, steps: int):
+    def update(self, steps):
         for _ in range(steps):
-            for i in range(len(self._agents)):
-                self._agents[i].sense(self._trails)
-                self._agents[i].move()
-                self._agents[i].wrap(self._width, self._height)
-                self._trails[self._agents[i].pos.x, self._agents[i].pos.y] += self._agents[i].deposition
-            print(self._agents[0].pos)
+            trail_next = self._trails.copy()
+            # use enumerate to get index and agent in python
+            # update trials after all agents have moved
+            for i, agent in enumerate(self._agents):
+                agent.sense(self._trails)
+                agent.move()
+                agent.wrap(self._width, self._height)
+    
+                x, y = agent.pos.x, agent.pos.y
+                trail_next[x, y] += agent.deposition
+    
+                self.positions[i] = (x - self._width/2, y - self._height/2)
+    
+            self._trails = trail_next
+
 
    

@@ -4,7 +4,7 @@
 import sys
 
 import OpenGL.GL as gl
-from ncca.ngl import Primitives, Prims, ShaderLib, Transform, Vec3, look_at, perspective
+from ncca.ngl import Primitives, Prims, ShaderLib, Transform, Vec3, look_at, perspective,Mat4, ortho, VAOFactory, VAOType, VertexData
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QSurfaceFormat
 from PySide6.QtOpenGL import QOpenGLWindow
@@ -12,30 +12,57 @@ from PySide6.QtWidgets import QApplication
 
 from simpleslime import Population
 
-
+SIM_WIDTH = 200
+SIM_HEIGHT = 200
 
 class MainWindow(QOpenGLWindow):
     def __init__(self):
         super().__init__()
-        self.setTitle("PyNGL Demo")
+        self.setTitle("Slime Project Demo")
+        self.project: Mat4 = ortho(-SIM_WIDTH / 2, SIM_WIDTH / 2, -SIM_HEIGHT / 2, SIM_HEIGHT / 2, 0, 100 )
+        self.ratio = self.devicePixelRatio()
+        self.window_width: int = 1024  # Window width
+        self.window_height: int = 720  # Window height
 
     def initializeGL(self):
+        self.makeCurrent()  # Make the OpenGL context current in this thread
+        
+        self.population = Population(SIM_WIDTH, SIM_HEIGHT, 10)
+
         gl.glClearColor(0.4, 0.4, 0.4, 1.0)
+        
+        self.vao = VAOFactory.create_vao(VAOType.MULTI_BUFFER, gl.GL_POINTS)
+        with self.vao as vao:
+            # setup the points data
+            data = VertexData(data=self.population.positions.flatten(), size=self.population.positions.nbytes)
+            vao.set_data(data, index=0)  # index 0 is positions
+            vao.set_vertex_attribute_pointer(0, 2, gl.GL_FLOAT, 0, 0)  # vec2
+           
+            vao.set_num_indices(len(self.population.positions))
+            
         ShaderLib.load_shader("Pass", "shaders/Vertex.glsl", "shaders/Fragment.glsl")
         ShaderLib.use("Pass")
-        Primitives.load_default_primitives()
-        self.view = look_at(Vec3(0, 0, 100), Vec3(0, 0, 0), Vec3(0, 1, 0))
-        self.project = perspective(45.0, 1, 0.01, 600)
+        ShaderLib.set_uniform("projection_matrix", self.project)
+
         
-        self.population = Population(50, 50, 10)
-        Primitives.create(Prims.SPHERE, "sphere", 1, 20)
         self.startTimer(16)
         gl.glEnable(gl.GL_DEPTH_TEST)
         gl.glEnable(gl.GL_MULTISAMPLE)
 
     def resizeGL(self, w: int, h: int):
         print(f"Resize {w} {h}")
-        self.project = perspective(45.0, w / h, 0.1, 200)
+        self.window_width = int(w * self.ratio)
+        self.window_height = int(h * self.ratio)
+        aspect = self.window_width / self.window_height
+      
+        world_h = SIM_HEIGHT
+        world_w = world_h * aspect
+      
+        self.project = ortho(
+            -world_w / 2, world_w / 2,
+            -world_h / 2, world_h / 2,
+            0, 100
+        )
 
     def keyPressEvent(self, event):
         key = event.key()
@@ -49,20 +76,24 @@ class MainWindow(QOpenGLWindow):
         self.update()
 
     def paintGL(self):
+        self.makeCurrent()
+
         gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
-        gl.glViewport(0, 0, self.width(), self.height())
-        tx = Transform()
-        for p in self.population._agents:
-            tx.set_position(p.pos.x-25, p.pos.y-25, 0)
-            #tx.set_scale(p.size, p.size, p.size)
-            ShaderLib.set_uniform("MVP", self.project @ self.view @ tx.get_matrix())
-            Primitives.draw("sphere")
-            
-        tx.set_position(0, 0, 0)
-        ShaderLib.set_uniform("MVP", self.project @ self.view @ tx.get_matrix())
-        Primitives.draw("sphere")
+        gl.glViewport(0, 0, self.window_width, self.window_height)
+        gl.glPointSize(10)
+        ShaderLib.use("Pass")
+        ShaderLib.set_uniform("projection_matrix", self.project)
+    
+        with self.vao as vao:
+            data = VertexData(data=self.population.positions.flatten(), size=self.population.positions.nbytes)
+            vao.set_data(data, index=0)
+            vao.set_vertex_attribute_pointer(0, 2, gl.GL_FLOAT, 0, 0)  # vec2
+
+            vao.set_num_indices(len(self.population.positions))
+            vao.draw()
+      
         
-        print("paint")
+       
 
     def timerEvent(self, event):
         self.population.update(1)

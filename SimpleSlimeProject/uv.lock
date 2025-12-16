@@ -52,7 +52,7 @@ wheels = [
 
 [[package]]
 name = "ncca-ngl"
-version = "0.3.1"
+version = "0.3.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "freetype-py" },
@@ -62,9 +62,9 @@ dependencies = [
     { name = "pyopengl" },
     { name = "pyside6" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/84/8d3d0d1d1ca59150b9bb932c0072a33e5393154558e728870c594d3c5974/ncca_ngl-0.3.1.tar.gz", hash = "sha256:87afdcbe51faed6128ac9d3a2133377ba26d0ffdb8762556d811bc0724c9ab7e", size = 29969272, upload-time = "2025-12-02T20:32:17.915Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d7/c5/828490fd8bc0a1eb929e9aeb0670d24fca2b5ab3f5ce0735831308783df4/ncca_ngl-0.3.4.tar.gz", hash = "sha256:62a3b28ec6ebbdba40d1ad264ffee70f4eb7abceff77857019322fdcdf0b46be", size = 29969500, upload-time = "2025-12-03T15:45:04.941Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/4c/5ad5328aab3e7471d1e825123ca0f3b25e5671c063b207b5f3ad4f916f7f/ncca_ngl-0.3.1-py3-none-any.whl", hash = "sha256:93d73b89fef283e45cb54ce75cd396347f3cd0e7615417c355c60461f3146b81", size = 29998944, upload-time = "2025-12-02T20:31:07.301Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/f8/02f6dd1b7f1343b75c20a7a1c2f66f68391493097b526affdc4127b77b11/ncca_ngl-0.3.4-py3-none-any.whl", hash = "sha256:e9a7c870b2a95611abad34c86b8216fb4efe63f63166cc2b9456f885545a3afe", size = 29999257, upload-time = "2025-12-03T15:43:54.835Z" },
 ]
 
 [[package]]
