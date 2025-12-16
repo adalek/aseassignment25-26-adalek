@@ -26,3 +26,10 @@ The numpy array of trails is , but the deposition value can not increate infinit
 Now Population store the trail array and SIM is only for render the image, maybe it should be called Canvas or Render instead of SIM. The Size of the Render image does not have to be the same as the population size. May be the population takes a large space but we can choose to render a part of it.
 
 Trails will decay and defuse over time so they should have a independent class?
+
+## 12/16 update
+population positions array -> VBO -> VAO ->Vertex Shader Orthographic Projection -> Viewport transform glWindow
+
+The next step is to draw the trials, the trails also has decay and more behavior over time which should be done in framebuffer.
+
+multiple draw passes
