@@ -63,6 +63,9 @@ class MainWindow(QOpenGLWindow):
             -world_h / 2, world_h / 2,
             0, 100
         )
+        ShaderLib.use("Pass")
+        ShaderLib.set_uniform("projection_matrix", self.project)
+
 
     def keyPressEvent(self, event):
         key = event.key()
@@ -82,7 +85,6 @@ class MainWindow(QOpenGLWindow):
         gl.glViewport(0, 0, self.window_width, self.window_height)
         gl.glPointSize(10)
         ShaderLib.use("Pass")
-        ShaderLib.set_uniform("projection_matrix", self.project)
     
         with self.vao as vao:
             data = VertexData(data=self.population.positions.flatten(), size=self.population.positions.nbytes)
