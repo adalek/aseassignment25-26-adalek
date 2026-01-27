@@ -1,7 +1,33 @@
 # A Simple Slime Mold Sim
 ![slime trails](./slime_trails.png)
 
-## What I have done
+
+
+
+# Final Update
+The final result of this project is two files (Because I didn't manage to transfer the FBO shader pass effect from mainwindow to mainwidget, probaly has something to do with texture size and window size):
+
+The parameters are the same in the two files, the widget.py just turns them into GUIs
+- SlimeFinal.py
+- widget.py
+
+
+# Project Technical Overview
+
+This project implements a real-time slime mold / agent-based simulation using Python, OpenGL, and Qt.
+
+Each particle (agent) has a position and a direction. At every frame, particles sense the environment by sampling a trail texture in three directions (forward, left, and right). Based on the strongest sampled value, the particle slightly adjusts its heading and moves forward. This creates collective, emergent patterns similar to slime mold behavior.
+
+The trail is stored in a ping-pong Framebuffer Object (FBO) on the GPU. One texture is used to read the previous frame, while the other is written to in the current frame. A decay shader gradually fades the trail over time, simulating diffusion and evaporation.
+
+Particles are updated on the CPU, while rendering and trail accumulation are handled on the GPU using OpenGL shaders. A Qt-based UI allows real-time control of parameters such as decay, speed, sensing distance, and spawn mode.
+
+# Use of AI Statement
+
+ChatGPT was used as a support tool to help with understanding technical concepts, debugging code, and improving clarity in explanations. All implementation decisions and final code were written and tested by the author.
+
+# Documentation
+## First Step
 
 I create a simple slime mold simulation according to DLA example in class by copying the Image class from the Lab project.
 
@@ -33,10 +59,3 @@ population positions array -> VBO -> VAO ->Vertex Shader Orthographic Projection
 The next step is to draw the trials, the trails also has decay and more behavior over time which should be done in framebuffer.
 
 multiple draw passes
-
-# Final Update
-The final result of this project is two files (Because I didn't manage to transfer the FBO shader pass effect from mainwindow to mainwidget, probaly has something to do with texture size and window size):
-
-The parameters are the same in the two files, the widget.py just turns them into GUIs
-- SlimeFinal.py
-- widget.py

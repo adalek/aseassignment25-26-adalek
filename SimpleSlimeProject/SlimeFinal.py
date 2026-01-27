@@ -56,7 +56,7 @@ class MainWindow(QOpenGLWindow):
         
         """particle parameters"""
         self.particle_numbers = 500
-        self.mode = "random" # "center" "circle" "random"
+        self.mode = "circle" # "center" "circle" "random"
         self.prob_len = 20
         self.noise_strength = 0.2
         self.smooth = 0.01
