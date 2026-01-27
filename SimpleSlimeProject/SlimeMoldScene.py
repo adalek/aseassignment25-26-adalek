@@ -90,6 +90,7 @@ class SlimeMoldScene(QOpenGLWidget):
     @Slot(str)
     def update_mode(self, text):
         self.mode = text
+        self.create_trail_fbo()
         self.reset_particles()
         
         
@@ -518,20 +519,10 @@ class SlimeMoldScene(QOpenGLWidget):
         if key == Qt.Key_Escape:
             QApplication.exit(0)
 
-        elif key == Qt.Key_P:
-            self.draw_mode = DrawMode.Pixels
-        elif key == Qt.Key_L:
-            self.draw_mode = DrawMode.Lines
         elif key == Qt.Key_Space:
-            self.clear_buffer()
-            self.update_texture_buffer()
-            self.update()
+            self.create_trail_fbo()
         elif key == Qt.Key_F:
             self.showFullScreen()
-        elif key == Qt.Key_N:
-            self.showNormal()
-        elif key == Qt.Key_A:
-            self.animate = not self.animate
         else:
             super().keyPressEvent(event)
         self.update()

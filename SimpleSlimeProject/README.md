@@ -5,12 +5,80 @@
 
 
 # Final Update
-The final result of this project is two files (Because I didn't manage to transfer the FBO shader pass effect from mainwindow to mainwidget, probaly has something to do with texture size and window size):
+The final result of this project has two working files, because I didn't manage to transfer the FBO shader pass effect from mainwindow to mainwidget, probably has something to do with texture size and window size:
 
-The parameters are the same in the two files, the widget.py just turns them into GUIs
+The parameters are the same in the two files, the widget.py just turns them into GUIs. 
 - SlimeFinal.py
-- widget.py
+- widget.py (decay diffusion not working)
 
+
+## Keyboard Controls (SlimeFinal.py)
+
+This project supports real-time interaction via keyboard input.  
+All parameters can be adjusted during runtime to explore different slime mold behaviors.
+
+---
+
+### 🧭 Simulation Modes
+
+Switch between different particle initialization modes.  
+Changing mode will reset all particles.
+
+| Key | Mode |
+|----|----|
+| **A** | Circle mode |
+| **S** | Center mode |
+| **D** | Random mode |
+
+---
+
+### 🐜 Particle Parameters
+
+Adjust particle-related properties.  
+All changes will reset the simulation.
+
+| Key | Action |
+|----|----|
+| **Z** | Decrease particle count |
+| **X** | Increase particle count |
+
+| Key | Parameter |
+|----|----|
+| **T / G** | Decrease / Increase probe length |
+| **Y / H** | Decrease / Increase noise strength |
+| **U / J** | Decrease / Increase smoothing |
+
+---
+
+### 🏃 Movement & Trail Parameters
+
+Control particle motion and trail accumulation behavior.
+
+| Key | Parameter |
+|----|----|
+| **Q / E** | Decrease / Increase particle speed |
+| **I / K** | Increase / Decrease trail decay |
+| **O / L** | Increase / Decrease trail diffuse |
+
+---
+
+### 🔄 System Controls
+
+General simulation controls.
+
+| Key | Action |
+|----|----|
+| **R** | Reset particles and clear trail |
+| **Space** | Clear trail buffer |
+| **Esc** | Exit application |
+
+---
+
+### ℹ️ Notes
+
+- *Reset* means all particles are re-initialized.
+
+- Parameters are internally clamped to avoid unstable behavior.
 
 # Project Technical Overview
 

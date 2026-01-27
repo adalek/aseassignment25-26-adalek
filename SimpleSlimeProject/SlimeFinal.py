@@ -429,7 +429,26 @@ class MainWindow(QOpenGLWindow):
         self.update()
 
        
-       
+    def reset_particles(self):
+        """Reset the particles"""
+        self.makeCurrent()
+    
+        self.num_particles = self.particle_numbers
+    
+        # reset particles
+        self.particles = self.init_particles(self.num_particles, self.mode)
+        self.heading   = self.init_heading(self.num_particles, self.mode)
+    
+        # reset particle buffer
+        gl.glBindBuffer(gl.GL_ARRAY_BUFFER, self.particle_vbo)
+        gl.glBufferData(
+            gl.GL_ARRAY_BUFFER,
+            self.particles.nbytes,
+            self.particles,
+            gl.GL_DYNAMIC_DRAW
+        )
+
+   
 
     def resizeGL(self, w: int, h: int) -> None:
         """
@@ -449,20 +468,97 @@ class MainWindow(QOpenGLWindow):
         if key == Qt.Key_Escape:
             QApplication.exit(0)
 
-        elif key == Qt.Key_P:
-            self.draw_mode = DrawMode.Pixels
-        elif key == Qt.Key_L:
-            self.draw_mode = DrawMode.Lines
+       
+        # ---------- Trail ----------
         elif key == Qt.Key_Space:
-            self.clear_buffer()
-            self.update_texture_buffer()
-            self.update()
-        elif key == Qt.Key_F:
-            self.showFullScreen()
-        elif key == Qt.Key_N:
-            self.showNormal()
+            self.makeCurrent()
+            self.create_trail_fbo()
+            self.reset_particles()
+        
+        
+        # ---------- Mode ----------
         elif key == Qt.Key_A:
-            self.animate = not self.animate
+            self.mode ="circle"
+            self.create_trail_fbo()
+            self.reset_particles()
+        elif key == Qt.Key_S:
+            self.mode = "center"
+            self.create_trail_fbo()
+            self.reset_particles()
+        elif key == Qt.Key_D:
+            self.mode = "random"
+            self.create_trail_fbo()
+            self.reset_particles()
+        
+        
+        # ---------- Particle Count ----------
+        elif key == Qt.Key_Z:
+            self.particle_numbers = max(10, self.particle_numbers - 50)
+            self.reset_particles()
+        elif key == Qt.Key_X:
+            self.particle_numbers += 50
+            self.reset_particles()
+        
+        
+        # ---------- Prob Length ----------
+        elif key == Qt.Key_T:
+            self.prob_len = max(1, self.prob_len - 1)
+            self.reset_particles()
+        elif key == Qt.Key_G:
+            self.prob_len += 1
+            self.reset_particles()
+
+        
+        
+        # ---------- Noise ----------
+        elif key == Qt.Key_Y:
+            self.noise_strength = max(0.0, self.noise_strength - 0.05)
+            self.reset_particles()
+        elif key == Qt.Key_H:
+            self.noise_strength += 0.05
+            self.reset_particles()
+        
+        
+        # ---------- Smooth ----------
+        elif key == Qt.Key_U:
+            self.smooth = max(0.001, self.smooth - 0.002)
+            self.reset_particles()
+        elif key == Qt.Key_J:
+            self.smooth += 0.002
+            self.reset_particles()
+        
+        
+        # ---------- Speed ----------
+        elif key == Qt.Key_Q:
+            self.speed = max(0.0, self.speed - 0.05)
+            self.create_trail_fbo()
+        elif key == Qt.Key_E:
+            self.speed += 0.05
+            self.create_trail_fbo()
+        
+        
+        # ---------- Decay ----------
+        elif key == Qt.Key_I:
+            self.decay = min(0.999, self.decay + 0.001)
+            self.create_trail_fbo()
+        elif key == Qt.Key_K:
+            self.decay = max(0.9, self.decay - 0.001)
+            self.create_trail_fbo()
+        
+        
+        # ---------- Diffuse ----------
+        elif key == Qt.Key_O:
+            self.diffuse = min(1.0, self.diffuse + 0.05)
+            self.create_trail_fbo()
+        elif key == Qt.Key_L:
+            self.diffuse = max(0.0, self.diffuse - 0.05)
+            self.create_trail_fbo()
+        
+        
+        # ---------- Full Reset ----------
+        elif key == Qt.Key_R:
+            self.reset_particles()
+            self.create_trail_fbo()
         else:
             super().keyPressEvent(event)
         self.update()
