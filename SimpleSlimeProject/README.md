@@ -33,3 +33,10 @@ population positions array -> VBO -> VAO ->Vertex Shader Orthographic Projection
 The next step is to draw the trials, the trails also has decay and more behavior over time which should be done in framebuffer.
 
 multiple draw passes
+
+# Final Update
+The final result of this project is two files (Because I didn't manage to transfer the FBO shader pass effect from mainwindow to mainwidget, probaly has something to do with texture size and window size):
+
+The parameters are the same in the two files, the widget.py just turns them into GUIs
+- SlimeFinal.py
+- widget.py

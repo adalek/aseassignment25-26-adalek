@@ -38,9 +38,6 @@ class DrawMode(Enum):
 class MainWindow(QOpenGLWindow):
     """
     The main window for the OpenGL application.
-
-    Inherits from QOpenGLWindow to provide a canvas for OpenGL rendering within a PySide6 GUI.
-    It handles user input (mouse, keyboard) for camera control and manages the OpenGL context.
     """
 
     def __init__(self, parent: object = None) -> None:
@@ -49,21 +46,24 @@ class MainWindow(QOpenGLWindow):
         """
         super().__init__()
         self.ratio = self.devicePixelRatio()
-        # A constant vector to simulate wind, pushing all particles.
-        # --- Window and UI Attributes ---
         self.window_width: int = 1024  # Window width
         self.window_height: int = 720  # Window height
         self.setTitle("SlimeMold")
         
-        #trial decay shader parameters
+        """slime trial decay shader parameters"""
         self.diffuse = 0.2
         self.decay = 0.995
-           
+        
+        """particle parameters"""
+        self.particle_numbers = 500
+        self.mode = "random" # "center" "circle" "random"
+        self.prob_len = 20
+        self.noise_strength = 0.2
+        self.smooth = 0.01
+        self.speed = 0.3
+        
        
-        self.width_dist = (0, TEXTURE_WIDTH - 1)
-        self.height_dist = (0, TEXTURE_HEIGHT - 1)
-        self.colour_dist = (0, 255)
-
+       
     def initializeGL(self) -> None:
         """
         Called once when the OpenGL context is first created.
@@ -71,28 +71,22 @@ class MainWindow(QOpenGLWindow):
         """
         self.makeCurrent()
         
-        # 1) create screen VAO
+        # create screen VAO
         self.screen_vao = gl.glGenVertexArrays(1)
-         
-        # 2) create particles
-        self.num_particles = 500
        
-
-        # # 粒子位置：normalized [0,1]
-        # self.positions = np.random.rand(self.num_particles, 2).astype(np.float32)
+        """Particles create and particle vao binding""" 
+        # create particles
+        self.num_particles = self.particle_numbers
+        
+        # self.particles = np.random.rand(self.num_particles, 2).astype(np.float32) * 2 - 1
+        # self.velocities = (np.random.rand(self.num_particles, 2).astype(np.float32) - 0.5) * 0.1
+        
+        # particle spawn and spawn mode: random, center,circle
+        self.spawn_mode = self.mode
+        self.particles = self.init_particles(self.num_particles, self.spawn_mode)
+        self.heading   = self.init_heading(self.num_particles, self.spawn_mode)
         
         
-        # # 粒子朝向（角度，弧度）
-        # self.angles = np.random.rand(self.num_particles).astype(np.float32) * 2.0 * np.pi
-        
-        # # slime parameters
-        # self.speed = 0.25
-        # self.turn_speed = 3.0
-        # self.sense_dist = 0.04
-        # self.sense_angle = np.pi / 6
-        
-        self.particles = np.random.rand(self.num_particles, 2).astype(np.float32) * 2 - 1
-        self.velocities = (np.random.rand(self.num_particles, 2).astype(np.float32) - 0.5) * 0.1
         self.particle_vao = gl.glGenVertexArrays(1)
         self.particle_vbo = gl.glGenBuffers(1)
         
@@ -105,17 +99,14 @@ class MainWindow(QOpenGLWindow):
         gl.glBindVertexArray(0)
         
         
-       
+        """Load all shaders"""
         self.load_shaders()
 
-        
-        # 4) create trail FBO (VERY IMPORTANT)
-      
+    
+        """Create trail FBO"""
         self.create_trail_fbo()
         
 
-        
-        # 5) enable point size
         gl.glEnable(gl.GL_PROGRAM_POINT_SIZE)
         self.startTimer(16)
     
@@ -135,7 +126,7 @@ class MainWindow(QOpenGLWindow):
         img = np.frombuffer(data, dtype=np.uint8)
         img = img.reshape((TEXTURE_HEIGHT, TEXTURE_WIDTH, 4))
     
-        # 只取 alpha 通道作为“粘液强度”
+        # only use red channel as "slime intensity"
         gray = img[:, :, 0].astype(np.float32) / 255.0
         # print("trail max:", gray.max(), "min:", gray.min(), "mean:", gray.mean())
         return gray
@@ -152,64 +143,49 @@ class MainWindow(QOpenGLWindow):
     
         return self.trail_cpu[y, x, 0]  # 用 R 或 A
     
+    def init_particles(self, n, mode="random"):
+        if mode == "random":
+            # random distribution
+            return np.random.rand(n, 2).astype(np.float32) * 2 - 1
+        if mode == "center":
+            # random distribution around center
+            return (np.random.randn(n, 2) * 0.05).astype(np.float32)
+    
+        if mode == "circle":
+            # random distribution around circle
+            theta = np.random.rand(n) * 2 * np.pi
+            r = 0.9  # radius of circle
+            x = np.cos(theta) * r
+            y = np.sin(theta) * r
+            return np.stack([x, y], axis=1).astype(np.float32)
+    
+        
+    
+        # default fallback
+        return np.random.rand(n, 2) * 2 - 1
 
-
-    def update_particles_slime_new(self, dt):
-        H, W = TEXTURE_HEIGHT, TEXTURE_WIDTH
+    def init_heading(self, n, mode="random"):
+        if mode == "random":
+            h = np.random.rand(n, 2).astype(np.float32) * 2 - 1
+            norm = np.linalg.norm(h, axis=1, keepdims=True)
+            return h / (norm + 1e-6)
     
-        for i in range(self.num_particles):
-            pos = self.positions[i]
-            ang = self.angles[i]
+        if mode == "center":
+            # from center to edge
+            dir = self.particles.copy()
+            norm = np.linalg.norm(dir, axis=1, keepdims=True)
+            return dir / (norm + 1e-6)
     
-            # --- direction vectors ---
-            forward = np.array([np.cos(ang), np.sin(ang)])
-            left    = np.array([np.cos(ang + self.sense_angle),
-                                np.sin(ang + self.sense_angle)])
-            right   = np.array([np.cos(ang - self.sense_angle),
-                                np.sin(ang - self.sense_angle)])
+        if mode == "circle":
+            # along tangent direction (circle)
+            x, y = self.particles[:,0], self.particles[:,1]
+            tangent = np.stack([-y, x], axis=1)
+            norm = np.linalg.norm(tangent, axis=1, keepdims=True)
+            return tangent / (norm + 1e-6)
     
-            # --- probe positions ---
-            pf = pos + forward * self.sense_dist
-            pl = pos + left    * self.sense_dist
-            pr = pos + right   * self.sense_dist
-    
-            # --- sample trail with boundary bias ---
-            sf = self.sample_trail_safe(pf)
-            sl = self.sample_trail_safe(pl)
-            sr = self.sample_trail_safe(pr)
-    
-            # --- decision ---
-            if sf > sl and sf > sr:
-                d_ang = 0.0
-            elif sl > sr:
-                d_ang = +self.turn_speed
-            else:
-                d_ang = -self.turn_speed
-    
-            # --- noise (VERY IMPORTANT) ---
-            d_ang += np.random.uniform(-0.2, 0.2)
-    
-            # --- smooth turning ---
-            self.angles[i] += d_ang * dt
-    
-            # --- move ---
-            vel = np.array([np.cos(self.angles[i]),
-                            np.sin(self.angles[i])]) * self.speed
-    
-            pos += vel * dt
-    
-            # --- soft boundary avoidance ---
-            margin = 0.02
-            for axis in [0, 1]:
-                if pos[axis] < margin:
-                    self.angles[i] += 0.5 * dt
-                elif pos[axis] > 1.0 - margin:
-                    self.angles[i] -= 0.5 * dt
-    
-            # --- wrap or clamp ---
-            pos[:] = np.clip(pos, 0.0, 1.0)
-    
-            self.positions[i] = pos
+        # fallback
+        return self.init_heading(n, "random")
+   
     
     def update_particles_slime(self, dt):
         trail = self.read_trail_to_cpu()
@@ -220,7 +196,7 @@ class MainWindow(QOpenGLWindow):
             norm = np.linalg.norm(self.heading, axis=1, keepdims=True)
             self.heading /= (norm + 1e-6)
     
-        probe_len = 20
+        probe_len = self.prob_len
     
         px = ((self.particles[:, 0] + 1) * 0.5 * (TEXTURE_WIDTH - 1)).astype(np.int32)
         py = ((self.particles[:, 1] + 1) * 0.5 * (TEXTURE_HEIGHT - 1)).astype(np.int32)
@@ -264,7 +240,7 @@ class MainWindow(QOpenGLWindow):
                                 self.heading[:,0]*s + self.heading[:,1]*c], axis=1)
     
         # smooth turn
-        smooth = 0.01  # adjustable: larger value makes it more jittery
+        smooth = self.smooth  # adjustable: larger value makes it more jittery
         self.heading = new_heading * (1.0 - smooth) + target * smooth
     
         # normalize heading
@@ -272,7 +248,7 @@ class MainWindow(QOpenGLWindow):
         self.heading /= (norm + 1e-6)
     
         # update position
-        speed = 0.3
+        speed = self.speed
         self.particles += self.heading * speed * dt
     
         # # clip position
