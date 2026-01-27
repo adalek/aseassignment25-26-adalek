@@ -2,7 +2,8 @@
 ![slime trails](./slime_trails.png)
 
 
-
+# Demo Video
+[Demo Video](https://youtu.be/avj0BHz2Csc)
 
 # Final Update
 The final result of this project has two working files, because I didn't manage to transfer the FBO shader pass effect from mainwindow to mainwidget, probably has something to do with texture size and window size:
