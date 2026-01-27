@@ -50,7 +50,7 @@ How to simulate slime mold behavior and create interesting patterns?
 
 classes. algorithms, 3rd party libraries stc.
 ## Simple Slime Mold Simulation
-[SimpleSlime](./SimpleSlimeProject/README.md)
+[SimpleSlimeProject](./SimpleSlimeProject/README.md)
 
 ## References
 https://cargocollective.com/sagejenson/physarum
